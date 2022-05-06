@@ -1,0 +1,141 @@
+spring:
+  main:
+    log-startup-info: true
+  banner:
+    image:
+      location: timg.jpg
+  batch:
+    job:
+      enabled: false
+  profiles:
+    active: dev
+
+
+  datasource:
+#    druid:
+#      url: jdbc:mysql://192.168.51.218:6059/activiti?serverTimezone=UTC&useUnicode=true&characterEncoding=utf-8&nullCatalogMeansCurrent=true
+#      username: root
+#      password: meimima
+#      initial-size: 5
+#      max-active: 5
+    dynamic:
+      primary: tenant1
+      datasource:
+        tenant1:
+          username: root
+          password: cyyz@2018
+          url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+        tenant2:
+          username: root
+          password: cyyz@2018
+          url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+          driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  # mybatis配置
+  redis:
+    host: 127.0.0.1
+    port: 6379
+
+
+  rabbitmq:
+    virtual-host: /
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: none
+  shardingsphere:
+    datasource:
+      names: ds1,ds2
+      ds1:
+        type: com.alibaba.druid.pool.DruidDataSource
+        driver-class-name: com.mysql.jdbc.Driver
+        url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+        username: root
+        password: cyyz@2018
+      ds2:
+        type: com.alibaba.druid.pool.DruidDataSource
+        driver-class-name: com.mysql.jdbc.Driver
+        url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+        username: root
+        password: cyyz@2018
+    sharding:
+      tables:
+        user:
+          actual-data-nodes: ds$->{1..2}.user_$->{2020..2022}
+          table-strategy:
+            standard:
+              sharding-column: create_time
+              precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseTableShardingAlgorithm
+              range-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.RangeTableShardingAlgorithm
+
+      default-database-strategy:
+        standard:
+          precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseDatabaseShardingAlgorithm
+          sharding-column: create_time
+
+    props:
+      sql:
+        show: true
+mq:
+  env: local
+  basic:
+   info:
+     queue:
+       name: ${mq.env}.middleware.mq.basic.info.queue
+     exchange:
+       name: ${mq.env}.middleware.mq.basic.info.exchange
+     routing:
+       key:
+         name: ${mq.env}.middleware.mq.basic.info.routing.key
+  fanout:
+    queue:
+      one:
+        name: ${mq.env}.middleware.mq.fanout.one.queue
+      two:
+        name: ${mq.env}.middleware.mq.fanout.two.queue
+    exchange:
+      name: ${mq.env}.middleware.mq.fanout.exchange
+
+
+mybatis:
+  mapper-locations: classpath:mapping/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    use-generated-keys: true
+
+migrate:
+  config:
+    pageSize: 10000
+    chunkSize: 1000
+    threadSize: 4
+
+#logging:
+#  level:
+#    org.activiti.engine.impl.persistence.entity: debug
+#    com.mt.demo.dao: debug
+
+
+shardingsphere:
+  datasources:
+    ds1:
+      type: com.alibaba.druid.pool.DruidDataSource
+      driver-class-name: com.mysql.jdbc.Driver
+      url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+      username: root
+      password: cyyz@2018
+    ds2:
+      type: com.alibaba.druid.pool.DruidDataSource
+      driver-class-name: com.mysql.jdbc.Driver
+      url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+      username: root
+      password: cyyz@2018
+  rules:
+    user: ds$->{1..2}.user_20$->{19..69}
+
+
+
+
+
