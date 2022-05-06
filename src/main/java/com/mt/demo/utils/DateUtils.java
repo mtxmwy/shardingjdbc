@@ -124,6 +124,11 @@ public class DateUtils {
         return sdf.format(date);
     }
 
+    public static String dateToStryyyy(Date date) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy");
+        return sdf.format(date);
+    }
+
     /**
      * 自适应转换日期
      *

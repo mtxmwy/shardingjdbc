@@ -75,10 +75,13 @@ spring:
         standard:
           precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseDatabaseShardingAlgorithm
           sharding-column: create_time
+          range-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.RangeDatabaseShardingAlgorithm
+
 
     props:
       sql:
         show: true
+
 mq:
   env: local
   basic:

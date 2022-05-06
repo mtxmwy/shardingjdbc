@@ -50,8 +50,5 @@ public class CommonConfig {
         return stringRedisTemplate;
     }
 
-    @Bean
-    public LockProvider lockProvider(@Qualifier(value = "primaryDatasource") DataSource dataSource) {
-        return new JdbcTemplateLockProvider(dataSource);
-    }
+
 }

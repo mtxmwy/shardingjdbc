@@ -2,13 +2,16 @@ package com.mt.demo.utils.shardingarithmetic;
 
 import com.google.common.collect.Range;
 import com.mt.demo.utils.DateUtils;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.shardingsphere.api.sharding.standard.RangeShardingAlgorithm;
 import org.apache.shardingsphere.api.sharding.standard.RangeShardingValue;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Date;
 
-public class RangeTableShardingAlgorithm implements RangeShardingAlgorithm<Long> {
+@Slf4j
+public class RangeTableShardingAlgorithm implements RangeShardingAlgorithm<Date> {
 
 
     /**
@@ -19,17 +22,22 @@ public class RangeTableShardingAlgorithm implements RangeShardingAlgorithm<Long>
      * @return                     所匹配库的结果
      */
     @Override
-    public Collection<String> doSharding(Collection<String> availableTargetNames, RangeShardingValue<Long> rangeShardingValue) {
+    public Collection<String> doSharding(Collection<String> availableTargetNames,
+                                         RangeShardingValue<Date> rangeShardingValue) {
 
         final ArrayList<String> result = new ArrayList<>();
-        Range<Long> range = rangeShardingValue.getValueRange();
-        long startMillisecond = range.lowerEndpoint();
-        long endMillisecond = range.upperEndpoint();
+        Range<Date> valueRange = rangeShardingValue.getValueRange();
+
+        Date startMillisecond = valueRange.lowerEndpoint();
+        Date endMillisecond = valueRange.upperEndpoint();
+
+        log.info("range:{}",valueRange);
 
         // 起始年和结束年
-        int startYear = Integer.parseInt(DateUtils.getYearByMillisecond(startMillisecond));
-        int endYear = Integer.parseInt(DateUtils.getYearByMillisecond(endMillisecond));
+        int startYear = Integer.parseInt(DateUtils.dateToStryyyy(startMillisecond));
+        int endYear = Integer.parseInt(DateUtils.dateToStryyyy(endMillisecond));
 
+        log.debug("startYear:{},endYear:{}",startYear,endYear);
         return startYear == endYear ? theSameYear(String.valueOf(startYear), availableTargetNames, result) : differentYear(startYear, endYear, availableTargetNames, result);
     }
 

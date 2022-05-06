@@ -20,12 +20,12 @@ public class PreciseDatabaseShardingAlgorithm implements PreciseShardingAlgorith
     @Override
     public String doSharding(Collection<String> availableTargetNames, PreciseShardingValue<Long> shardingValue) {
 
-        Long value = shardingValue.getValue();
+      //  Long value = shardingValue.getValue();
         // 库后缀
         Integer tenantId = TenantContextHolder.getTenantId();
         System.out.println("tenantId:"+tenantId);
 
-        if (value <= 0) throw new UnsupportedOperationException("preciseShardingValue is null");
+        //if (value <= 0) throw new UnsupportedOperationException("preciseShardingValue is null");
 
         for (String availableTargetName : availableTargetNames) {
             if (availableTargetName.endsWith(tenantId.toString())) {

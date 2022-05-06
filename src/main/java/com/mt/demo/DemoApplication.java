@@ -17,10 +17,6 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication(exclude = {SecurityAutoConfiguration.class} )
 @MapperScan("com.mt.demo.dao")
-@EnableBatchProcessing
-@EnableConfigurationProperties(value = {MigrateConfig.class})
-@EnableScheduling
-@EnableSchedulerLock(defaultLockAtMostFor = "30s")
 public class DemoApplication {
 
 	public static void main(String[] args) {

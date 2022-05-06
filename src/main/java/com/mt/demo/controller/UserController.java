@@ -23,4 +23,9 @@ public class UserController {
     public User getInfoByUser(@RequestBody User user){
         return userMapper.selectByUser(user);
     }
+
+    @RequestMapping(value = "get/bytime", method = RequestMethod.POST)
+    public User getInfoByTime(@RequestBody User user){
+        return userMapper.selectByTime(user);
+    }
 }

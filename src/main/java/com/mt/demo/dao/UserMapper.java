@@ -23,5 +23,7 @@ public interface UserMapper {
 
     User selectByUser(@Param("user") User user);
 
+    User selectByTime(@Param("user") User user);
+
 
 }
