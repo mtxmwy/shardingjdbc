@@ -46,41 +46,44 @@ spring:
     username: guest
     password: guest
     publisher-confirm-type: none
-  shardingsphere:
-    datasource:
-      names: ds1,ds2
-      ds1:
-        type: com.alibaba.druid.pool.DruidDataSource
-        driver-class-name: com.mysql.jdbc.Driver
-        url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
-        username: root
-        password: cyyz@2018
-      ds2:
-        type: com.alibaba.druid.pool.DruidDataSource
-        driver-class-name: com.mysql.jdbc.Driver
-        url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
-        username: root
-        password: cyyz@2018
-    sharding:
-      tables:
-        user:
-          actual-data-nodes: ds$->{1..2}.user_$->{2020..2022}
-          table-strategy:
-            standard:
-              sharding-column: create_time
-              precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseTableShardingAlgorithm
-              range-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.RangeTableShardingAlgorithm
+#  shardingsphere:
+#    datasource:
+#      names: ds1,ds2
+#      ds1:
+#        type: com.alibaba.druid.pool.DruidDataSource
+#        driver-class-name: com.mysql.jdbc.Driver
+#        url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+#        username: root
+#        password: cyyz@2018
+#      ds2:
+#        type: com.alibaba.druid.pool.DruidDataSource
+#        driver-class-name: com.mysql.jdbc.Driver
+#        url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+#        username: root
+#        password: cyyz@2018
+#    sharding:
+#      tables:
+#        user:
+#          actual-data-nodes: ds$->{1..2}.user_$->{2020..2022}
+#          table-strategy:
+#            standard:
+#              sharding-column: create_time
+#              precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseTableShardingAlgorithm
+#              range-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.RangeTableShardingAlgorithm
+#          database-strategy:
+#            hint:
+#              algorithmClassName: com.mt.demo.utils.shardingarithmetic.HintShardingKeyAlgorithm
+#
+#      default-table-strategy:
+#        hint:
+#          algorithm-class-name: com.mt.demo.utils.shardingarithmetic.MyTableHintShardingAlgorithm
+#      default-database-strategy:
+#        hint:
+#          algorithm-class-name: com.mt.demo.utils.shardingarithmetic.HintShardingKeyAlgorithm
+#    props:
+#      sql:
+#        show: true
 
-      default-database-strategy:
-        standard:
-          precise-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.PreciseDatabaseShardingAlgorithm
-          sharding-column: create_time
-          range-algorithm-class-name: com.mt.demo.utils.shardingarithmetic.RangeDatabaseShardingAlgorithm
-
-
-    props:
-      sql:
-        show: true
 
 mq:
   env: local
@@ -136,7 +139,9 @@ shardingsphere:
       username: root
       password: cyyz@2018
   rules:
-    user: ds$->{1..2}.user_20$->{19..69}
+    user: ds$->{1..2}.user_20$->{20..22}
+
+
 
 
 

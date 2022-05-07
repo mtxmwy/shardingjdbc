@@ -20,8 +20,8 @@
     where id = #{id,jdbcType=INTEGER}
   </delete>
   <insert id="insert" parameterType="com.mt.demo.model.User">
-    insert into user (id, name, user_id)
-    values (#{id,jdbcType=INTEGER},#{name,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER}
+    insert into user (id, name, user_id, create_time)
+    values (#{id,jdbcType=INTEGER},#{name,jdbcType=VARCHAR}, #{userId,jdbcType=INTEGER},#{createTime,jdbcType=TIMESTAMP}
   </insert>
   <insert id="insertSelective" parameterType="com.mt.demo.model.User">
     insert into user

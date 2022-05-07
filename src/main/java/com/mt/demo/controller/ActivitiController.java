@@ -57,4 +57,9 @@ public class ActivitiController {
     public void completeTaskByNum(@RequestParam(value = "id") String taskId){
         service.completeTaskByNum(taskId);
     }
+
+    @RequestMapping(value = "task/history",method = RequestMethod.GET)
+    public void history(){
+        service.history();
+    }
 }
