@@ -26,7 +26,8 @@ public class UserController {
 
     @RequestMapping(value = "get/info", method = RequestMethod.POST)
     public User getInfoByUser(@RequestBody User user){
-
+        HintManager hintManager = HintManager.getInstance();
+        hintManager.setDatabaseShardingValue(TenantContextHolder.getTenantId());
         return userMapper.selectByUser(user);
     }
 

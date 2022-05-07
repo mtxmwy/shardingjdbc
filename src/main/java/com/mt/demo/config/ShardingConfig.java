@@ -76,17 +76,17 @@ public class ShardingConfig extends MybatisAutoConfiguration {
         // 配置 sharding_table 表的访问，需要自定义实现分库和分表算法
         ShardingTableRuleConfiguration ShardingTableRuleConfiguration = new ShardingTableRuleConfiguration("user",
                 "ds$->{1..2}.user_20$->{20..22}");
-     //  shardingRuleConfig.setDefaultDatabaseShardingStrategy(new HintShardingStrategyConfiguration
-        // ("customDbSharding"));
-        //shardingRuleConfig.setDefaultDatabaseShardingStrategy(new HintShardingKeyAlgorithm());
+
+        shardingRuleConfig.setDefaultDatabaseShardingStrategy(new HintShardingStrategyConfiguration("customDbSharding"));
         shardingRuleConfig.setDefaultTableShardingStrategy(new StandardShardingStrategyConfiguration("create_time",
                 "customTableSharding"));
+
         shardingRuleConfig.getTables().add(ShardingTableRuleConfiguration);
 
         // 配置分库算法
         Properties dbShardingAlgorithmProps = new Properties();
-        dbShardingAlgorithmProps.setProperty("strategy", "hint");
-        dbShardingAlgorithmProps.setProperty("algorithmClassName", "com.mt.demo.utils.shardingarithmetic.HintShardingKeyAlgorithm");
+        dbShardingAlgorithmProps.setProperty("strategy", "HINT");
+        dbShardingAlgorithmProps.setProperty("algorithmClassName", "com.mt.demo.utils.shardingarithmetic.CustomDbSharding");
         shardingRuleConfig.getShardingAlgorithms().put("customDbSharding", new ShardingSphereAlgorithmConfiguration("CLASS_BASED", dbShardingAlgorithmProps));
 
         // 配置分表算法
