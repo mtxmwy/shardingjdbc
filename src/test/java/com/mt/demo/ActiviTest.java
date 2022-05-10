@@ -13,6 +13,7 @@ import com.itextpdf.text.pdf.PdfReader;
 import com.itextpdf.text.pdf.PdfStamper;
 import com.mt.demo.model.Evection;
 import com.mt.demo.service.ActivitiService;
+import com.mt.demo.tenant.TenantContextHolder;
 import com.mt.demo.utils.DateUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.activiti.engine.*;
@@ -27,6 +28,7 @@ import org.activiti.engine.runtime.ProcessInstance;
 import org.activiti.engine.task.IdentityLink;
 import org.activiti.engine.task.Task;
 import org.activiti.engine.task.TaskQuery;
+import org.apache.shardingsphere.infra.hint.HintManager;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,17 +68,19 @@ public class ActiviTest {
 
     @Test
     public void deploymentProcessDefinition_classpath(){
-        ProcessEngine defaultProcessEngine = ProcessEngines.getDefaultProcessEngine();
-        defaultProcessEngine.getRepositoryService();
+        HintManager hint = HintManager.getInstance();
+        hint.setDatabaseShardingValue(1);
+        TenantContextHolder.setTenantId(1);
 
-        Deployment deployment = repositoryService.createDeployment()
-                .name("流程定义")
-                .addClasspathResource("processes/test.bpmn")
-                .addClasspathResource("processes/test.png")
-                .deploy();
+        //https://community.sphere-ex.com/t/topic/834
+        //shardingjdbc 流插入数据库有问题
+        ProcessEngine processEngine = ProcessEngines.getDefaultProcessEngine();
+        Deployment deployment = processEngine.getRepositoryService().createDeployment().addClasspathResource("processes/test.bpmn").deploy();
 
         System.out.println("部署ID:" + deployment.getId());
         System.out.println("部署名称:" + deployment.getName());
+        hint.close();
+        TenantContextHolder.clear();
 
     }
 
