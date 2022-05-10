@@ -22,6 +22,7 @@ import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.mt.demo.constants.CommonConstants;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.shardingsphere.infra.hint.HintManager;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -49,16 +50,21 @@ public class TenantContextHolderFilter extends GenericFilterBean {
         HttpServletResponse response = (HttpServletResponse) servletResponse;
 
         String tenantId = request.getHeader(CommonConstants.TENANT_ID);
-        log.debug("获取header中的租户ID为:{}", tenantId);
+        log.info("获取header中的租户ID为:{}", tenantId);
+        HintManager hintManager = HintManager.getInstance();
 
         if (StrUtil.isNotBlank(tenantId)) {
             TenantContextHolder.setTenantId(Integer.parseInt(tenantId));
+
         } else {
             TenantContextHolder.setTenantId(CommonConstants.TENANT_ID_1);
         }
+
+        hintManager.setDatabaseShardingValue(TenantContextHolder.getTenantId());
         DynamicDataSourceContextHolder.push(TenantContextHolder.getDsNameByTenantId());
         filterChain.doFilter(request, response);
         TenantContextHolder.clear();
+        hintManager.close();
         DynamicDataSourceContextHolder.clear();
     }
 }

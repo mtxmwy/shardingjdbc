@@ -11,6 +11,7 @@ import org.apache.shardingsphere.infra.config.algorithm.ShardingSphereAlgorithmC
 import org.apache.shardingsphere.sharding.api.config.ShardingRuleConfiguration;
 import org.apache.shardingsphere.sharding.api.config.rule.ShardingTableRuleConfiguration;
 import org.apache.shardingsphere.sharding.api.config.strategy.sharding.HintShardingStrategyConfiguration;
+import org.apache.shardingsphere.sharding.api.config.strategy.sharding.NoneShardingStrategyConfiguration;
 import org.apache.shardingsphere.sharding.api.config.strategy.sharding.StandardShardingStrategyConfiguration;
 import org.mybatis.spring.SqlSessionTemplate;
 import org.mybatis.spring.boot.autoconfigure.ConfigurationCustomizer;
@@ -46,7 +47,7 @@ public class ShardingConfig extends MybatisAutoConfiguration {
 
 
 
-    @Primary
+
     @Bean("dataSource")
     public DataSource getDataSource() throws SQLException {
         // 配置真实数据源
@@ -70,18 +71,32 @@ public class ShardingConfig extends MybatisAutoConfiguration {
         for (final String table : rules.keySet()) {
             // 配置添加 t_order 表规则
             final String actualDataNodes =  rules.get(table);
-            shardingRuleConfig.getTables().add(new ShardingTableRuleConfiguration(table, actualDataNodes));
+            ShardingTableRuleConfiguration ShardingTableRuleConfiguration = new ShardingTableRuleConfiguration(table,
+                    actualDataNodes);
+            ShardingTableRuleConfiguration.setTableShardingStrategy(new StandardShardingStrategyConfiguration("create_time",
+                    "customTableSharding"));
+            shardingRuleConfig.getTables().add(ShardingTableRuleConfiguration);
         }
 
         // 配置 sharding_table 表的访问，需要自定义实现分库和分表算法
-        ShardingTableRuleConfiguration ShardingTableRuleConfiguration = new ShardingTableRuleConfiguration("user",
-                "ds$->{1..2}.user_20$->{20..22}");
+//        ShardingTableRuleConfiguration ShardingTableRuleConfiguration = new ShardingTableRuleConfiguration("user",
+//                "ds$->{1..2}.user_20$->{20..22}");
+//        ShardingTableRuleConfiguration.setTableShardingStrategy(new StandardShardingStrategyConfiguration("create_time",
+//                "customTableSharding"));
+
+        Map<String, String> tables = multipleDbConfig.getTables();
+        for (String hintTable : tables.keySet()) {
+            final String actualDataNodes =  tables.get(hintTable);
+            ShardingTableRuleConfiguration ShardingTableRuleConfiguration = new ShardingTableRuleConfiguration(hintTable,
+                    actualDataNodes);
+            ShardingTableRuleConfiguration.setTableShardingStrategy(new HintShardingStrategyConfiguration("customDbSharding"));
+            shardingRuleConfig.getTables().add(ShardingTableRuleConfiguration);
+        }
+
 
         shardingRuleConfig.setDefaultDatabaseShardingStrategy(new HintShardingStrategyConfiguration("customDbSharding"));
-        shardingRuleConfig.setDefaultTableShardingStrategy(new StandardShardingStrategyConfiguration("create_time",
-                "customTableSharding"));
 
-        shardingRuleConfig.getTables().add(ShardingTableRuleConfiguration);
+
 
         // 配置分库算法
         Properties dbShardingAlgorithmProps = new Properties();

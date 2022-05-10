@@ -129,17 +129,45 @@ shardingsphere:
     ds1:
       type: com.alibaba.druid.pool.DruidDataSource
       driver-class-name: com.mysql.jdbc.Driver
-      url: jdbc:mysql://192.168.51.218:9800/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+      url: jdbc:mysql://192.168.51.218:9800/activitirest?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
       username: root
       password: cyyz@2018
     ds2:
       type: com.alibaba.druid.pool.DruidDataSource
       driver-class-name: com.mysql.jdbc.Driver
-      url: jdbc:mysql://192.168.51.218:9139/erp_activiti?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
+      url: jdbc:mysql://192.168.51.218:9139/activitirest?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&allowMultiQueries=true
       username: root
       password: cyyz@2018
   rules:
     user: ds$->{1..2}.user_20$->{20..22}
+    ACT_HI_VARINST: ds$->{1..2}.ACT_HI_VARINST_20$->{21..22}
+  tables:
+    test2: ds$->{1..2}.test2
+    ACT_EVT_LOG: ds$->{1..2}.ACT_EVT_LOG
+    ACT_GE_BYTEARRAY: ds$->{1..2}.ACT_GE_BYTEARRAY
+    ACT_GE_PROPERTY: ds$->{1..2}.ACT_GE_PROPERTY
+    ACT_HI_ACTINST: ds$->{1..2}.ACT_HI_ACTINST
+    ACT_HI_ATTACHMENT: ds$->{1..2}.ACT_HI_ATTACHMENT
+    ACT_HI_COMMENT: ds$->{1..2}.ACT_HI_COMMENT
+    ACT_HI_DETAIL: ds$->{1..2}.ACT_HI_DETAIL
+    ACT_HI_IDENTITYLINK: ds$->{1..2}.ACT_HI_IDENTITYLINK
+    ACT_HI_PROCINST: ds$->{1..2}.ACT_HI_PROCINST
+    ACT_HI_TASKINST: ds$->{1..2}.ACT_HI_TASKINST
+    ACT_ID_GROUP: ds$->{1..2}.ACT_ID_GROUP
+    ACT_ID_INFO: ds$->{1..2}.ACT_ID_INFO
+    ACT_ID_MEMBERSHIP: ds$->{1..2}.ACT_ID_MEMBERSHIP
+    ACT_ID_USER: ds$->{1..2}.ACT_ID_USER
+    ACT_PROCDEF_INFO: ds$->{1..2}.ACT_PROCDEF_INFO
+    ACT_RE_DEPLOYMENT: ds$->{1..2}.ACT_RE_DEPLOYMENT
+    ACT_RE_MODEL: ds$->{1..2}.ACT_RE_MODEL
+    ACT_RE_PROCDEF: ds$->{1..2}.ACT_RE_PROCDEF
+    ACT_RU_EVENT_SUBSCR: ds$->{1..2}.ACT_RU_EVENT_SUBSCR
+    ACT_RU_EXECUTION: ds$->{1..2}.ACT_RU_EXECUTION
+    ACT_RU_IDENTITYLINK: ds$->{1..2}.ACT_RU_IDENTITYLINK
+    ACT_RU_JOB: ds$->{1..2}.ACT_RU_JOB
+    ACT_RU_TASK: ds$->{1..2}.ACT_RU_TASK
+    ACT_RU_VARIABLE: ds$->{1..2}.ACT_RU_VARIABLE
+
 
 
 

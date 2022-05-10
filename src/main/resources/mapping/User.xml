@@ -105,5 +105,30 @@
     </where>
   </select>
 
+  <select id="selectBycustomer" parameterType="map" resultMap="BaseResultMap">
+    select * from user u inner join test2 t on u.id = t.id
+    <where>
+
+      <if test="user.id != null and user.id != ''">
+        and u.id = #{user.id}
+      </if>
+
+
+      <!-- <if test="user.createTime != null and user.createTime != '' ">
+         and create_time &lt;= #{user.endTime}
+       </if>
+
+       <if test="user.createTime != null and user.createTime != '' ">
+         and create_time >= #{user.startTime}
+       </if>-->
+
+      <if test="user.startTime != null and user.createTime != '' and user.endTime != null ">
+        and u.create_time between #{user.startTime} and #{user.endTime}
+      </if>
+
+    </where>
+  </select>
+
+
 
 </mapper>

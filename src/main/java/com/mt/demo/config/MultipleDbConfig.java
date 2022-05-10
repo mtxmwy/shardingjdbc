@@ -13,6 +13,7 @@ public class MultipleDbConfig {
 
     private Map<String, DbSource> datasources;
     private Map<String, String> rules;
+    private Map<String, String> tables;
 
     @Data
     public static class DbSource {

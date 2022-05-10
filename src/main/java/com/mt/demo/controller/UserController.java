@@ -26,14 +26,19 @@ public class UserController {
 
     @RequestMapping(value = "get/info", method = RequestMethod.POST)
     public User getInfoByUser(@RequestBody User user){
-        HintManager hintManager = HintManager.getInstance();
-        hintManager.setDatabaseShardingValue(TenantContextHolder.getTenantId());
         return userMapper.selectByUser(user);
     }
 
     @RequestMapping(value = "get/bytime", method = RequestMethod.POST)
     public User getInfoByTime(@RequestBody User user){
+
         return userMapper.selectByTime(user);
+    }
+
+    @RequestMapping(value = "get/customer", method = RequestMethod.POST)
+    public User selectBycustomer(@RequestBody User user){
+
+        return userMapper.selectBycustomer(user);
     }
 
     @RequestMapping(value = "user", method = RequestMethod.POST)

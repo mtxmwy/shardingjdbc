@@ -17,14 +17,32 @@ import java.util.Date;
  * @Description TODO
  */
 @Slf4j
-public class CustomTableSharding implements StandardShardingAlgorithm<String> {
+public class CustomTableSharding implements StandardShardingAlgorithm {
 
     @Override
-    public String doSharding(final Collection<String> availableTargetNames,
-                             final PreciseShardingValue<String> shardingValue) {
-        log.info("CustomTableSharding->{}",shardingValue.getValue());
+    public Collection<String> doSharding(Collection collection, RangeShardingValue rangeShardingValue) {
+            final ArrayList<String> result = new ArrayList<>();
+            Range<Date> valueRange = rangeShardingValue.getValueRange();
 
-        String value = shardingValue.getValue();
+            Date startMillisecond = valueRange.lowerEndpoint();
+            Date endMillisecond = valueRange.upperEndpoint();
+
+            log.info("range:{}", valueRange);
+
+            // 起始年和结束年
+            int startYear = Integer.parseInt(DateUtils.dateToStryyyy(startMillisecond));
+            int endYear = Integer.parseInt(DateUtils.dateToStryyyy(endMillisecond));
+
+            log.debug("startYear:{},endYear:{}", startYear, endYear);
+            return startYear == endYear ? theSameYear(String.valueOf(startYear), collection, result) : differentYear(startYear, endYear, collection, result);
+
+    }
+
+    @Override
+    public String doSharding(Collection collection, PreciseShardingValue preciseShardingValue) {
+        log.info("CustomTableSharding->{}",preciseShardingValue.getValue());
+
+        String value = (String) preciseShardingValue.getValue();
 
         if (null == value) throw new UnsupportedOperationException("preciseShardingValue is null");
 
@@ -32,31 +50,13 @@ public class CustomTableSharding implements StandardShardingAlgorithm<String> {
         Date time = DateUtils.stringToDate(value,DateUtils.DATE_PATTERN);
         final String yearJoinMonthStr = DateUtils.dateToStryyyy(time);
         log.info("精确分表规则");
-        for (String availableTargetName : availableTargetNames) {
-            if (availableTargetName.endsWith(yearJoinMonthStr)) {
-                return availableTargetName;
+        for (Object availableTargetName : collection) {
+            String name = availableTargetName.toString();
+            if (name.endsWith(yearJoinMonthStr)) {
+                return name;
             }
         }
         throw new UnsupportedOperationException();
-    }
-
-    @Override
-    public Collection<String> doSharding(final Collection<String> availableTargetNames,
-                                         final RangeShardingValue<String> shardingValue) {
-        final ArrayList<String> result = new ArrayList<>();
-        Range<String> valueRange = shardingValue.getValueRange();
-
-        Date startMillisecond = DateUtils.stringToDate(valueRange.lowerEndpoint(),DateUtils.DATE_PATTERN);
-        Date endMillisecond = DateUtils.stringToDate(valueRange.upperEndpoint(),DateUtils.DATE_PATTERN);;
-
-        log.info("range:{}", valueRange);
-
-        // 起始年和结束年
-        int startYear = Integer.parseInt(DateUtils.dateToStryyyy(startMillisecond));
-        int endYear = Integer.parseInt(DateUtils.dateToStryyyy(endMillisecond));
-
-        log.debug("startYear:{},endYear:{}", startYear, endYear);
-        return startYear == endYear ? theSameYear(String.valueOf(startYear), availableTargetNames, result) : differentYear(startYear, endYear, availableTargetNames, result);
     }
 
     // 同一年，说明只需要一个库
