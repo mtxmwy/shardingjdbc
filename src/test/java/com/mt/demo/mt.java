@@ -10,6 +10,7 @@ import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.assertj.core.util.Preconditions;
 import org.assertj.core.util.Strings;
+import org.junit.Test;
 
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -60,15 +61,90 @@ public class mt {
             System.out.println("m");
         }*/
 
-        for (;;){
-            test();
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+//        for (;;){
+//            test();
+//            try {
+//                Thread.sleep(1000);
+//            } catch (InterruptedException e) {
+//                e.printStackTrace();
+//            }
+//        }
+
+
+
+
+
+    }
+
+    @Test
+    public void test54(){
+        int[][] matrix = new int[][]{{1,2,3},{4,5,6,},{7,8,9}};
+        spiralOrder(matrix);
+
+        StringBuilder sb = new StringBuilder();
+
+    }
+
+
+    @Test
+    public void test55(){
+        String num1 = "11";
+        String num2 ="123";
+        int length1= num1.length()-1;
+        int length2= num2.length()-1;
+        int add = 0;
+        StringBuilder ans= new StringBuilder();
+        while(length1 >= 0 || length2 >=0 || add != 0){
+            int x = length1>= 0 ?  num1.charAt(length1)-'0' : 0;
+            int y= length2>= 0? num2.charAt(length2)-'0' : 0;
+
+            System.out.println("length1:"+length1+",length2:"+length2);
+            System.out.println("x:"+x+",y:"+y);
+            int result = x+y+add;
+            ans.append(result %10);
+            add = result / 10;
+            length1--;
+            length2--;
+        }
+        ans.reverse();
+    }
+
+
+    public List<Integer> spiralOrder(int[][] matrix) {
+        List<Integer> list = new ArrayList<>();
+        if(matrix.length ==0 || matrix[0].length == 0){
+            return list;
         }
 
+        int left = 0;
+        int right = matrix[0].length-1;
+        int top = 0;
+        int bottom = matrix.length - 1;
+
+        while(left <= right && top<=bottom){
+
+            for(int column = left;column<right;column++){
+                list.add(matrix[top][column]);
+            }
+            for(int column = top;column<bottom;column++){
+                list.add(matrix[column][right]);
+            }
+
+            if(left<right && top<bottom){
+                for(int column = right;column>left;column--){
+                    list.add(matrix[bottom][column]);
+                }
+                for(int row = bottom;row>top;row--){
+                    list.add(matrix[row][left]);
+                }
+            }
+
+            left++;
+            right--;
+            top++;
+            bottom--;
+        }
+        return list;
     }
 
     private static void test(){

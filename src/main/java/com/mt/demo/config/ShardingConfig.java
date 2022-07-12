@@ -48,7 +48,7 @@ public class ShardingConfig extends MybatisAutoConfiguration {
 
 
 
-    @Bean("dataSource")
+    @Bean("shardingDataSource")
     public DataSource getDataSource() throws SQLException {
         // 配置真实数据源
         Map<String, MultipleDbConfig.DbSource> dbs = multipleDbConfig.getDatasources();

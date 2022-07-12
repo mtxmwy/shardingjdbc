@@ -40,5 +40,28 @@ public class DelayedQueneTest {
 
     }
 
+    @Test
+    public void strTest(){
+        String s1 = new StringBuilder("go")
+                .append("od").toString();
+        System.out.println(s1.intern() == s1);
+        String s2 = new StringBuilder("ja")
+                .append("va").toString();
+        System.out.println(s2.intern() == s2);
+
+        String s3 = new StringBuilder("m")
+                .append("t").toString();
+        System.out.println(s3.intern() == s3);
+
+        String s4 = new StringBuilder("dnf")
+                .append("t").toString();
+        System.out.println(s4.intern() == s4);
+
+        String aa = new String("aa");
+        String aa1= "aa";
+        System.out.println(aa.intern() == aa);
+        System.out.println(aa == aa1);
+    }
+
 
 }

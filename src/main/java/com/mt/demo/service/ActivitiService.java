@@ -1,6 +1,8 @@
 package com.mt.demo.service;
 
+import com.mt.demo.constants.CommonConstants;
 import com.mt.demo.model.Evection;
+import com.mt.demo.tenant.TenantContextHolder;
 import com.mt.demo.utils.DateUtils;
 import lombok.extern.log4j.Log4j2;
 import org.activiti.engine.HistoryService;
@@ -34,7 +36,13 @@ public class ActivitiService {
      * @return instance id
      */
     public String start() {
-        ProcessInstance instance = runtimeService.startProcessInstanceByKey("gwEvection");
+        ProcessInstance instance = null;
+        if(TenantContextHolder.getTenantId() == CommonConstants.TENANT_ID_1){
+            instance = runtimeService.startProcessInstanceByKey("gwEvection");
+        }else{
+            instance = runtimeService.startProcessInstanceByKey("SimpleProcess");
+        }
+
 
         return instance.getId();
     }

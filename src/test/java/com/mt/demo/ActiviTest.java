@@ -7,6 +7,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.HttpUtil;
 import cn.hutool.json.JSONArray;
 import cn.hutool.json.JSONObject;
+import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.AcroFields;
 import com.itextpdf.text.pdf.PdfReader;
@@ -69,8 +70,9 @@ public class ActiviTest {
     @Test
     public void deploymentProcessDefinition_classpath(){
         HintManager hint = HintManager.getInstance();
-        hint.setDatabaseShardingValue(1);
-        TenantContextHolder.setTenantId(1);
+        hint.setDatabaseShardingValue(2);
+        TenantContextHolder.setTenantId(2);
+        DynamicDataSourceContextHolder.push(TenantContextHolder.getDsNameByTenantId());
 
         //https://community.sphere-ex.com/t/topic/834
         //shardingjdbc 流插入数据库有问题

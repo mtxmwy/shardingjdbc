@@ -19,10 +19,12 @@ package com.mt.demo.tenant;
 
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.dynamic.datasource.toolkit.DynamicDataSourceContextHolder;
+import com.mt.demo.config.MultipleDbConfig;
 import com.mt.demo.constants.CommonConstants;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.shardingsphere.infra.hint.HintManager;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
@@ -43,6 +45,9 @@ import javax.servlet.http.HttpServletResponse;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class TenantContextHolderFilter extends GenericFilterBean {
 
+    @Autowired
+    private MultipleDbConfig multipleDbConfig;
+
     @Override
     @SneakyThrows
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) {
@@ -51,7 +56,7 @@ public class TenantContextHolderFilter extends GenericFilterBean {
 
         String tenantId = request.getHeader(CommonConstants.TENANT_ID);
         log.info("获取header中的租户ID为:{}", tenantId);
-        HintManager hintManager = HintManager.getInstance();
+
 
         if (StrUtil.isNotBlank(tenantId)) {
             TenantContextHolder.setTenantId(Integer.parseInt(tenantId));
@@ -60,11 +65,13 @@ public class TenantContextHolderFilter extends GenericFilterBean {
             TenantContextHolder.setTenantId(CommonConstants.TENANT_ID_1);
         }
 
-        hintManager.setDatabaseShardingValue(TenantContextHolder.getTenantId());
+//        HintManager hintManager = HintManager.getInstance();
+//        hintManager.setDatabaseShardingValue(TenantContextHolder.getTenantId());
         DynamicDataSourceContextHolder.push(TenantContextHolder.getDsNameByTenantId());
+        log.info("DynamicDataSourceContextHolder：{}",DynamicDataSourceContextHolder.peek());
         filterChain.doFilter(request, response);
         TenantContextHolder.clear();
-        hintManager.close();
+       // hintManager.close();
         DynamicDataSourceContextHolder.clear();
     }
 }
