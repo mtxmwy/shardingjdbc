@@ -12,16 +12,16 @@ import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.AcroFields;
 import com.itextpdf.text.pdf.PdfReader;
 import com.itextpdf.text.pdf.PdfStamper;
+import com.mt.demo.enums.ProcessVariableKeyEnum;
+import com.mt.demo.enums.ProcessVariableProcessStatusEnum;
 import com.mt.demo.model.Evection;
+import com.mt.demo.model.InTaskConditionQuery;
 import com.mt.demo.service.ActivitiService;
 import com.mt.demo.tenant.TenantContextHolder;
 import com.mt.demo.utils.DateUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.activiti.engine.*;
-import org.activiti.engine.history.HistoricProcessInstance;
-import org.activiti.engine.history.HistoricTaskInstance;
-import org.activiti.engine.history.HistoricTaskInstanceQuery;
-import org.activiti.engine.history.HistoricVariableInstance;
+import org.activiti.engine.history.*;
 import org.activiti.engine.repository.Deployment;
 import org.activiti.engine.repository.ProcessDefinition;
 import org.activiti.engine.repository.ProcessDefinitionQuery;
@@ -35,6 +35,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import javax.annotation.security.RunAs;
@@ -431,6 +432,82 @@ public class ActiviTest {
         List<HistoricVariableInstance> variableInstanceList = historyService.createHistoricVariableInstanceQuery()
                 .taskId("1")
                 .list();
+    }
+
+
+    @Test
+    public void myApplyHistory(){
+
+        HintManager hint = HintManager.getInstance();
+        hint.setDatabaseShardingValue(1);
+        TenantContextHolder.setTenantId(1);
+        DynamicDataSourceContextHolder.push(TenantContextHolder.getDsNameByTenantId());
+
+
+        InTaskConditionQuery inTaskQuery = new InTaskConditionQuery();
+
+        inTaskQuery.setAfterDate(DateUtils.stringToDate("2021-08-03 00:00:00", DATE_TIME_PATTERN));
+        inTaskQuery.setBeforeDate(DateUtils.stringToDate("2022-08-03 23:59:59", DATE_TIME_PATTERN));
+        inTaskQuery.setProcessTypeList(Arrays.asList("CJD"));
+        String userId = "78";
+        String orderNo = inTaskQuery.getOrderNo();
+        Integer processStatus = inTaskQuery.getProcessStatus();
+        Date afterDate = inTaskQuery.getAfterDate();
+        Date beforeDate = inTaskQuery.getBeforeDate();
+        List<String> processTypeList = inTaskQuery.getProcessTypeList();
+        int pageNum = inTaskQuery.getPage();
+        int pageSize = inTaskQuery.getLimit();
+
+        // 使用activiti自带API查询我发起的流程列表
+        HistoricProcessInstanceQuery historicProcessInstanceQuery = historyService.createHistoricProcessInstanceQuery();
+        // 指定不同类型的流程
+        if (processTypeList != null && !processTypeList.isEmpty()) {
+            historicProcessInstanceQuery.processDefinitionKeyIn(processTypeList);
+        }
+        if (afterDate != null) {
+            historicProcessInstanceQuery.variableValueGreaterThanOrEqual(ProcessVariableKeyEnum.PROCESS_START_TIME.getKey(), afterDate.getTime());
+        }
+        if (beforeDate != null) {
+            historicProcessInstanceQuery.variableValueLessThanOrEqual(ProcessVariableKeyEnum.PROCESS_START_TIME.getKey(), beforeDate.getTime());
+        }
+        if (processStatus != null) {
+            historicProcessInstanceQuery.variableValueEquals(ProcessVariableProcessStatusEnum.PROCESS_STATUS_KEY.getName(), processStatus);
+        }
+
+        // CA单按业务细分类型查询
+        if (processTypeList != null && processTypeList.size() == 1 && ProcessKeyEnum.CA_ORDER_PROCESS.getKey().equals(processTypeList.get(0))) {
+            Integer caOrderType = inTaskQuery.getCaOrderType();
+            if (caOrderType != null) {
+                historicProcessInstanceQuery.variableValueEquals(ProcessVariableKeyEnum.CA_DETAIL_TYPE.getKey(), caOrderType);
+            }
+        }
+
+        // 按发票抬头查询
+        List<String> kpsqKey = new ArrayList<>(Arrays.asList(ProcessKeyEnum.INVOICE_ORDER_PROCESS.getKey(), ProcessKeyEnum.PROXY_INVOICE_ORDER_PROCESS.getKey(), ProcessKeyEnum.ANYIN_INVOICE_ORDER_PROCESS.getKey()));
+        kpsqKey.retainAll(processTypeList);
+        if (!CollectionUtils.isEmpty(processTypeList) && kpsqKey.size() == processTypeList.size()) {
+            String invoiceTitle = inTaskQuery.getInvoiceTitle();
+            if (org.apache.commons.lang3.StringUtils.isNotBlank(invoiceTitle)) {
+                historicProcessInstanceQuery.variableValueLike(ProcessVariableKeyEnum.KPSQ_INVOICE_TITLE.getKey(), "%" + invoiceTitle + "%");
+            }
+        }
+
+        // 按标签分类
+        if (processTypeList != null && processTypeList.size() == 1 && ProcessKeyEnum.UNDERTAKE_ORDER_PROCESS.getKey().equals(processTypeList.get(0))) {
+            Boolean tagFlag = inTaskQuery.getTagFlag();
+            if (tagFlag != null && tagFlag) {
+                historicProcessInstanceQuery.variableValueLike(ProcessVariableKeyEnum.ORDER_PRODUCT_NAME.getKey(), "%");
+            }
+        }
+
+        List<HistoricProcessInstance> historicProcessInstances = historicProcessInstanceQuery.startedBy(userId)
+                .orderByProcessInstanceStartTime()
+                .asc()
+                .list();
+
+
+        hint.close();
+        TenantContextHolder.clear();
     }
 
 

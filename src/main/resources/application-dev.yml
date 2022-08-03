@@ -1,13 +1,14 @@
 ###springboot 多数据源配置，自定义配置文件，不使用springboot 的默认数据源
-source:
-  jdbc-url: jdbc:mysql://192.168.51.218:6059/activiti?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
-  username: root
-  password: meimima
-  driver-class-name: com.mysql.cj.jdbc.Driver
-target:
-  jdbc-url: jdbc:mysql://192.168.51.218:9800/activitirest?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
-  username: root
-  password: cyyz@2018
-  driver-class-name: com.mysql.cj.jdbc.Driver
-###开发环境下开启debug
-debug: true
+#source:
+#  jdbc-url: jdbc:mysql://192.168.51.218:6059/activiti?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+#  username: root
+#  password: meimima
+#  driver-class-name: com.mysql.cj.jdbc.Driver
+#target:
+#  jdbc-url: jdbc:mysql://192.168.51.218:9800/activitirest?zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+#  username: root
+#  password: cyyz@2018
+#  driver-class-name: com.mysql.cj.jdbc.Driver
+####开发环境下开启debug
+#debug: true
+
