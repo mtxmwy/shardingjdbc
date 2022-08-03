@@ -6,6 +6,7 @@
     <modules>
         <module>chatcommon</module>
         <module>NioDemos</module>
+        <module>shardingjdbc</module>
     </modules>
     <parent>
         <groupId>org.springframework.boot</groupId>
