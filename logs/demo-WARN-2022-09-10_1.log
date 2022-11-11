@@ -1,0 +1,5 @@
+12:29:45.810 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+12:30:27.774 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+12:31:21.732 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+12:31:47.517 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+12:32:51.619 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,

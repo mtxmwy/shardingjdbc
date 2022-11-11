@@ -1,0 +1,71 @@
+15:22:17.126 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:22:17.498 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 95832 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:22:17.519 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+15:22:19.465 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:22:19.467 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:22:20.901 [main] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - 
+
+15:22:20.901 [main] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - --- starting SchemaOperationsProcessEngineBuild --------------------------------------------------------
+15:22:20.901 [main] DEBUG org.activiti.spring.SpringTransactionInterceptor - Running command with propagation NOT_SUPPORTED
+15:22:21.095 [main] DEBUG org.activiti.engine.impl.persistence.entity.PropertyEntity.selectProperty - ==>  Preparing: select * from ACT_GE_PROPERTY where NAME_ = ? 
+15:22:21.217 [main] DEBUG org.activiti.engine.impl.persistence.entity.PropertyEntity.selectProperty - ==> Parameters: schema.version(String)
+15:22:21.232 [main] TRACE org.activiti.engine.impl.persistence.entity.PropertyEntity.selectProperty - <==    Columns: NAME_, VALUE_, REV_
+15:22:21.232 [main] TRACE org.activiti.engine.impl.persistence.entity.PropertyEntity.selectProperty - <==        Row: schema.version, 5.22.0.0, 1
+15:22:21.234 [main] DEBUG org.activiti.engine.impl.persistence.entity.PropertyEntity.selectProperty - <==      Total: 1
+15:22:21.278 [main] TRACE org.activiti.engine.impl.db.DbSqlSession - loaded object 'PropertyEntity[name=schema.version, value=5.22.0.0]' was not updated
+15:22:21.278 [main] DEBUG org.activiti.engine.impl.db.DbSqlSession - flush summary: 0 insert, 0 update, 0 delete.
+15:22:21.278 [main] DEBUG org.activiti.engine.impl.db.DbSqlSession - now executing flush...
+15:22:21.279 [main] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - --- SchemaOperationsProcessEngineBuild finished --------------------------------------------------------
+15:22:21.279 [main] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - 
+
+15:22:21.279 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:22:21.422 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:22:21.441 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:22:25.291 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:22:25.307 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:22:25.307 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:22:25.308 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:22:25.309 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:22:25.309 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:22:25.309 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:22:25.309 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@6250d33c
+15:22:25.799 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:22:25.810 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.009 seconds (JVM running for 10.531)
+15:22:26.021 [main] INFO  com.mt.demo.rabbitmq.publisher.BasicPublisher - 发送消息：这是一串字符创
+15:22:26.069 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:22:26.085 [main] INFO  com.mt.demo.rabbitmq.publisher.ModelPublisher - 生产者-发送消息：EventInfo(id=1, module=增删查改模块, name=基于fanoutExchage的消息模型, desc=消息模型)
+15:22:26.092 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:22:26.211 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:22:26.211 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:22:26.222 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:22:26.819 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:22:26.823 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:22:26.824 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:22:26.824 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:22:26.840 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:22:26.841 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - 
+
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - --- starting SchemaOperationProcessEngineClose --------------------------------------------------------
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.spring.SpringTransactionInterceptor - Running command with propagation NOT_SUPPORTED
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.db.DbSqlSession - flush summary: 0 insert, 0 update, 0 delete.
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.db.DbSqlSession - now executing flush...
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - --- SchemaOperationProcessEngineClose finished --------------------------------------------------------
+15:22:26.844 [SpringContextShutdownHook] DEBUG org.activiti.engine.impl.interceptor.LogInterceptor - 
+
+15:22:26.860 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:22:26.863 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:22:26.863 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:22:26.864 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:22:26.864 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye

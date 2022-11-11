@@ -12,3 +12,13 @@
 ####开发环境下开启debug
 #debug: true
 
+
+spring:
+  rabbitmq:
+    port: 5672
+    virtual-host: test
+    username: guest
+    password: guest
+    publisher-confirm-type: none
+    host: 127.0.0.1
+

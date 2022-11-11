@@ -2,6 +2,7 @@ package com.mt.demo;
 
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.datatype.jsr310.DecimalUtils;
 import com.mt.demo.model.OutCaOrder;
 import com.mt.demo.model.OutOrderQuery;
 import com.mt.demo.model.OutProxyOrder;
@@ -479,6 +480,89 @@ public class JsonFileTest {
         }
 
         return   DateUtils.dateTimeToStr(outProxyOrder.getAccountTimeStart())+ "-" +  DateUtils.dateTimeToStr(outProxyOrder.getAccountTimeEnd());
+    }
+
+
+    @Test
+    public void testduihang(){
+        String json = "C:\\Users\\Administrator\\Desktop\\ac2.json";
+
+        String collectJSON = "C:\\Users\\Administrator\\Desktop\\collect.txt";
+
+
+        File jsonFile = new File(json);
+        File jsonCollectFile = new File(collectJSON);
+        //通过上面那个方法获取json文件的内容
+        String jsonData = getJsonStr(jsonFile);
+        String jsonCollectData = getJsonStr(jsonCollectFile);
+        //转json对象
+
+        JSONArray jsonArray = JSONObject.parseArray(jsonData);
+        JSONArray jsonCollectArray = JSONObject.parseArray(jsonCollectData);
+        Map<String,Order> map = new HashMap<>();
+        for (Object o : jsonArray) {
+
+            JSONObject actual = (JSONObject) o;
+            String orderNo = actual.getString("order_sn");
+            BigDecimal amount = actual.getBigDecimal("money");
+
+            Order order = new Order();
+            order.setAmount(amount);
+            order.setOrderNo(orderNo);
+            map.put(orderNo,order);
+        }
+
+        BigDecimal total = new BigDecimal(0);
+        Integer count = 0;
+
+        for (Object o : jsonCollectArray) {
+
+
+            JSONObject featureObject = (JSONObject) o;
+            String orderNo = featureObject.getString("orderNo");
+
+            BigDecimal amount = featureObject.getBigDecimal("amount");
+            total = amount.add(total);
+
+            Order order = map.get(orderNo);
+            System.out.println("订单号："+orderNo);
+            if(null != order){
+                System.out.println("比较开始：收款金额："+amount+"实际到账："+order.getAmount()+"金额是否相等："+ (amount.compareTo(order.getAmount()) == 0) );
+            }else{
+                System.out.println("没找到订单号");
+            }
+            count++;
+        }
+
+        System.out.println("总金额"+total+" count:"+count);
+
+
+        BigDecimal acTotal = new BigDecimal(0);
+        for (Order value : map.values()) {
+            acTotal = acTotal.add(value.getAmount());
+        }
+        System.out.println("实际总金额："+acTotal);
+    }
+
+    class Order{
+        private String orderNo;
+        private BigDecimal amount;
+
+        public String getOrderNo() {
+            return orderNo;
+        }
+
+        public void setOrderNo(String orderNo) {
+            this.orderNo = orderNo;
+        }
+
+        public BigDecimal getAmount() {
+            return amount;
+        }
+
+        public void setAmount(BigDecimal amount) {
+            this.amount = amount;
+        }
     }
 
 

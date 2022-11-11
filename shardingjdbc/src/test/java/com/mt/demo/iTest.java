@@ -1,14 +1,15 @@
 package com.mt.demo;
 
 
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.StrUtil;
+import com.mt.demo.model.Person;
 import org.joda.time.format.DateTimeFormat;
 import org.joda.time.format.DateTimeFormatter;
 
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class iTest implements aa {
     @Override
@@ -77,6 +78,20 @@ public class iTest implements aa {
             
         }
 
+        Person p1 = new Person(1,18,"mt","mt","a1");
+        Person p2 = new Person(2,18,"mt2","mt2","a2");
+        Person p3 = new Person(2,19,"mt3","mt3","a3");
+        List<Person> list = new ArrayList<>();
+        list.add(p1);
+        list.add(p2);
+        list.add(p3);
+
+        Map<Integer, List<Person>> collect = list.stream().collect(Collectors.groupingBy(Person::getAge));
+        for (Map.Entry<Integer, List<Person>> entry : collect.entrySet()) {
+            System.out.println("key:"+entry.getKey()+" value:"+entry.getValue());
+        }
+
+
     }
 
     public enum SignType {
@@ -101,5 +116,7 @@ public class iTest implements aa {
         DateTimeFormatter fmt = DateTimeFormat.forPattern(pattern);
         return fmt.parseLocalDateTime(strDate).toDate();
     }
+
+
 
 }

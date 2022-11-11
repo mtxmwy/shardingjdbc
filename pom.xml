@@ -7,6 +7,7 @@
         <module>chatcommon</module>
         <module>NioDemos</module>
         <module>shardingjdbc</module>
+        <module>netty_study</module>
     </modules>
     <parent>
         <groupId>org.springframework.boot</groupId>

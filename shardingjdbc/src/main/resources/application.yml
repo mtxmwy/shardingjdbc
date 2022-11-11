@@ -7,8 +7,8 @@ spring:
   batch:
     job:
       enabled: false
-  profiles:
-    active: dev
+
+
 
   datasource:
 #    druid:
@@ -38,13 +38,7 @@ spring:
     port: 6379
 
 
-  rabbitmq:
-    virtual-host: /
-    host: 127.0.0.1
-    port: 5672
-    username: guest
-    password: guest
-    publisher-confirm-type: none
+
 #  shardingsphere:
 #    datasource:
 #      names: ds1,ds2
@@ -173,4 +167,5 @@ shardingsphere:
 
 
 
-
+server:
+  port: 8080

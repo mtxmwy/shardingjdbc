@@ -1,0 +1,614 @@
+14:32:15.231 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:32:15.712 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 31836 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:32:15.713 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+14:32:18.272 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:32:18.275 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:32:18.275 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:32:18.276 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:32:18.276 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:32:18.276 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:32:20.442 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:32:20.593 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:32:20.612 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:32:24.670 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:32:24.691 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:32:24.691 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:32:24.692 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:32:24.693 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:32:24.693 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:32:24.693 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:32:24.693 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@30d944d8
+14:32:25.714 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:32:25.723 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 10.887 seconds (JVM running for 12.918)
+14:32:26.285 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:32:26.308 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:32:26.395 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:32:27.717 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:32:27.735 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:32:27.736 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:32:27.737 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:32:27.762 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:32:27.764 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:32:27.782 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:32:27.802 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:32:27.803 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:32:27.805 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:32:27.805 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:33:28.171 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:33:28.749 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 49800 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:33:28.750 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+14:33:30.664 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:33:30.667 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:33:30.668 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:33:30.668 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:33:30.668 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:33:30.668 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:33:32.670 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:33:32.809 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:33:32.824 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:33:36.778 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:33:36.793 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:33:36.793 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:33:36.794 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:33:36.795 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:33:36.795 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:33:36.795 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:33:36.795 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@7866fe3e
+14:33:37.463 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:33:37.472 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.637 seconds (JVM running for 11.439)
+14:33:37.759 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:33:37.772 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:33:37.802 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:33:40.469 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:33:40.481 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:33:40.481 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:33:40.484 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:33:40.511 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:33:40.511 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:33:40.523 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:33:40.526 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:33:40.526 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:33:40.527 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:33:40.528 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:42:43.409 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:42:43.915 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 45464 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:42:43.916 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+14:42:45.814 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:42:45.818 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:42:45.819 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:42:45.819 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:42:45.819 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:42:45.819 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:42:47.780 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:42:47.931 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:42:47.954 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:42:52.045 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:42:52.060 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:42:52.060 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:42:52.061 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:42:52.062 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:42:52.062 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:42:52.062 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:42:52.062 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3a1e5fa7
+14:42:52.535 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:42:52.545 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.457 seconds (JVM running for 11.356)
+14:42:52.967 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:42:52.974 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:42:53.011 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:42:55.539 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:42:55.543 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:42:55.544 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:42:55.545 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:42:55.554 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:42:55.555 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:42:55.572 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:42:55.575 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:42:55.575 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:42:55.576 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:42:55.576 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:55:34.310 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:55:34.706 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 65944 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:55:34.707 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+14:55:36.683 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:55:36.687 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:55:36.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:55:36.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:55:36.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:55:36.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:55:38.561 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:55:38.696 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:55:38.713 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:55:42.538 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:55:42.555 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:55:42.555 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:55:42.556 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:55:42.557 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:55:42.557 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:55:42.557 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:55:42.557 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@2a7b4bb6
+14:55:43.034 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:55:43.044 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.066 seconds (JVM running for 10.539)
+14:55:43.409 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:55:43.421 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:55:43.481 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:55:44.036 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:55:44.044 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:55:44.045 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:55:44.047 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:55:44.067 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:55:44.068 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:55:44.092 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:55:44.094 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:55:44.094 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:55:44.095 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:55:44.095 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:55:57.528 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:55:57.890 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 41480 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:55:57.891 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+14:55:59.822 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:55:59.826 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:55:59.826 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:55:59.826 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:55:59.826 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:55:59.826 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:56:01.753 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:56:01.888 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:56:01.918 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:56:06.143 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:56:06.157 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:56:06.157 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:56:06.157 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:56:06.158 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:56:06.158 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:56:06.158 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:56:06.159 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@30cb489a
+14:56:06.896 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:56:06.905 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.708 seconds (JVM running for 11.148)
+14:56:07.315 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:07.323 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:07.502 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:56:08.917 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:08.923 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:56:08.923 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:08.925 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:56:08.941 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:56:08.942 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:56:08.955 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:56:08.958 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:56:08.958 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:56:08.959 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:56:08.959 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:56:25.189 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:56:25.587 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 104164 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:56:25.587 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+14:56:27.451 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:56:27.454 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:56:27.455 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:56:27.455 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:56:27.455 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:56:27.455 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:56:29.264 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:56:29.399 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:56:29.419 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:56:33.180 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:56:33.193 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:56:33.193 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:56:33.194 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:56:33.195 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:56:33.195 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:56:33.195 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:56:33.195 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@498f1f63
+14:56:33.545 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:56:33.554 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 8.703 seconds (JVM running for 10.265)
+14:56:33.881 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:33.886 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:33.891 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:56:35.549 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:35.558 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:56:35.559 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:35.560 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:56:35.579 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:56:35.580 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:56:35.592 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:56:35.594 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:56:35.595 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:56:35.595 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:56:35.595 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+14:56:49.312 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+14:56:49.723 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 81936 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+14:56:49.724 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+14:56:51.660 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+14:56:51.663 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+14:56:51.664 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+14:56:51.664 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+14:56:51.664 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+14:56:51.664 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+14:56:53.515 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+14:56:53.666 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+14:56:53.686 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+14:56:57.726 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+14:56:57.744 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+14:56:57.745 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+14:56:57.745 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+14:56:57.746 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+14:56:57.746 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+14:56:57.747 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+14:56:57.747 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@2a7b4bb6
+14:56:58.122 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+14:56:58.137 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.151 seconds (JVM running for 10.65)
+14:56:58.487 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:58.505 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+14:56:58.548 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+14:56:59.123 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:59.127 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+14:56:59.127 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+14:56:59.128 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+14:56:59.137 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+14:56:59.138 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+14:56:59.158 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+14:56:59.160 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+14:56:59.161 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+14:56:59.162 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+14:56:59.162 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:00:41.570 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:00:41.931 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 8288 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:00:41.932 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+15:00:43.802 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:00:43.805 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:00:43.805 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:00:43.805 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:00:43.805 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:00:43.805 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:00:45.668 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:00:45.805 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:00:45.849 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:00:49.686 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:00:49.708 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:00:49.708 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:00:49.709 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:00:49.710 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:00:49.711 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:00:49.711 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:00:49.711 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@5466a819
+15:00:50.206 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:00:50.219 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 8.992 seconds (JVM running for 10.458)
+15:00:50.533 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:00:50.577 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:00:50.619 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:00:51.209 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:00:51.213 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:00:51.213 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:00:51.213 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:00:51.221 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:00:51.222 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:00:51.233 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:00:51.236 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:00:51.236 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:00:51.237 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:00:51.237 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:01:01.215 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:01:01.549 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 9152 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:01:01.550 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+15:01:03.500 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:01:03.504 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:01:03.504 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:01:03.504 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:01:03.504 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:01:03.504 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:01:05.420 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:01:05.563 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:01:05.579 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:01:09.359 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:01:09.373 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:01:09.373 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:01:09.374 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:01:09.375 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:01:09.375 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:01:09.375 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:01:09.375 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@5466a819
+15:01:09.792 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:01:09.801 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 8.907 seconds (JVM running for 10.426)
+15:01:10.121 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:01:10.136 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:01:10.168 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:01:10.793 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:01:10.796 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:01:10.796 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:01:10.797 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:01:10.805 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:01:10.806 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:01:10.837 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:01:10.839 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:01:10.840 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:01:10.840 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:01:10.841 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:01:27.724 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:01:28.128 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 74224 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:01:28.129 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+15:01:30.431 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:01:30.434 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:01:30.434 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:01:30.435 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:01:30.435 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:01:30.435 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:01:32.333 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:01:32.483 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:01:32.498 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:01:36.286 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:01:36.300 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:01:36.300 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:01:36.301 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:01:36.302 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:01:36.302 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:01:36.302 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:01:36.302 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@5466a819
+15:01:36.699 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:01:36.708 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.334 seconds (JVM running for 11.132)
+15:01:37.016 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:01:37.075 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:01:37.110 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:01:38.702 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:01:38.710 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:01:38.711 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:01:38.713 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:01:38.733 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:01:38.735 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:01:38.749 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:01:38.752 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:01:38.752 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:01:38.753 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:01:38.753 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:01:58.424 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:01:58.742 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 15820 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:01:58.743 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+15:02:00.683 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:02:00.686 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:02:00.686 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:02:00.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:02:00.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:02:00.687 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:02:02.567 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:02:02.709 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:02:02.724 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:02:06.675 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:02:06.689 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:02:06.690 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:02:06.690 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:02:06.691 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:02:06.692 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:02:06.692 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:02:06.692 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@73483d4b
+15:02:07.161 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:02:07.170 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.078 seconds (JVM running for 10.598)
+15:02:07.392 [main] INFO  com.mt.demo.rabbitmq.publisher.BasicPublisher - 发送消息：这是一串字符创
+15:02:07.456 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:02:07.509 [main] INFO  com.mt.demo.rabbitmq.publisher.ModelPublisher - 生产者-发送消息：EventInfo(id=1, module=增删查改模块, name=基于fanoutExchage的消息模型, desc=消息模型)
+15:02:07.530 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:02:07.639 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:02:07.640 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:02:07.662 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:02:09.182 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:02:09.185 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:02:09.185 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:02:09.186 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:02:09.194 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:02:09.195 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:02:09.240 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:02:09.242 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:02:09.242 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:02:09.244 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:02:09.244 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:03:04.108 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:03:04.486 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 25844 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:03:04.487 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: test
+15:03:06.397 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:03:06.401 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:03:06.401 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:03:06.401 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:03:06.401 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:03:06.401 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:03:08.267 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:03:08.420 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:03:08.436 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:03:12.242 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:03:12.257 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:03:12.257 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:03:12.258 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:03:12.259 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:03:12.259 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:03:12.259 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:03:12.259 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@3b7b099b
+15:03:12.655 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:03:12.664 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 8.892 seconds (JVM running for 10.438)
+15:03:12.984 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:03:13.043 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:03:13.085 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:03:14.656 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:03:14.667 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:03:14.667 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:03:14.672 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:03:14.680 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:03:14.681 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:03:14.689 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:03:14.691 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:03:14.691 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:03:14.692 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:03:14.692 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:21:37.150 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:21:37.469 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 69892 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:21:37.469 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+15:21:39.496 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:21:39.499 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:21:39.500 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:21:39.500 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:21:39.500 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:21:39.500 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:21:41.412 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:21:41.548 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:21:41.563 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:21:45.489 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:21:45.510 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:21:45.510 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:21:45.511 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:21:45.512 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:21:45.512 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:21:45.512 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:21:45.512 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@498f1f63
+15:21:46.066 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:21:46.074 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.259 seconds (JVM running for 10.808)
+15:21:46.359 [main] INFO  com.mt.demo.rabbitmq.publisher.BasicPublisher - 发送消息：这是一串字符创
+15:21:46.439 [main] INFO  com.mt.demo.rabbitmq.publisher.ModelPublisher - 生产者-发送消息：EventInfo(id=1, module=增删查改模块, name=基于fanoutExchage的消息模型, desc=消息模型)
+15:21:46.457 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:21:46.582 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:21:46.582 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:21:46.617 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:21:46.622 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:21:47.066 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:21:47.069 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:21:47.070 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:21:47.070 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:21:47.078 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:21:47.079 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:21:47.112 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:21:47.116 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:21:47.116 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:21:47.117 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:21:47.117 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
+15:22:17.126 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:22:17.498 [main] INFO  com.mt.demo.RabbitmqTest - Starting RabbitmqTest using Java 1.8.0_201 on 20191009-PC with PID 95832 (started by Administrator in E:\workspace\mt\dev\demo\demo\shardingjdbc)
+15:22:17.519 [main] INFO  com.mt.demo.RabbitmqTest - The following profiles are active: dev
+15:22:19.465 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1,tenant1} inited
+15:22:19.467 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2,tenant2} inited
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant2] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [sharding] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource - load a datasource named [tenant1] success
+15:22:19.468 [main] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource initial loaded [3] datasource,primary datasource named [tenant1]
+15:22:21.279 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl - ProcessEngine default created
+15:22:21.422 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} inited
+15:22:21.441 [main] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} inited
+15:22:25.291 [main] INFO  org.quartz.impl.StdSchedulerFactory - Using default implementation for ThreadExecutor
+15:22:25.307 [main] INFO  org.quartz.core.SchedulerSignalerImpl - Initialized Scheduler Signaller of type: class org.quartz.core.SchedulerSignalerImpl
+15:22:25.307 [main] INFO  org.quartz.core.QuartzScheduler - Quartz Scheduler v.2.3.2 created.
+15:22:25.308 [main] INFO  org.quartz.simpl.RAMJobStore - RAMJobStore initialized.
+15:22:25.309 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler meta-data: Quartz Scheduler (v2.3.2) 'quartzScheduler' with instanceId 'NON_CLUSTERED'
+  Scheduler class: 'org.quartz.core.QuartzScheduler' - running locally.
+  NOT STARTED.
+  Currently in standby mode.
+  Number of jobs executed: 0
+  Using thread pool 'org.quartz.simpl.SimpleThreadPool' - with 10 threads.
+  Using job-store 'org.quartz.simpl.RAMJobStore' - which does not support persistence. and is not clustered.
+
+15:22:25.309 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler 'quartzScheduler' initialized from an externally provided properties instance.
+15:22:25.309 [main] INFO  org.quartz.impl.StdSchedulerFactory - Quartz scheduler version: 2.3.2
+15:22:25.309 [main] INFO  org.quartz.core.QuartzScheduler - JobFactory set to: org.springframework.scheduling.quartz.SpringBeanJobFactory@6250d33c
+15:22:25.799 [main] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED started.
+15:22:25.810 [main] INFO  com.mt.demo.RabbitmqTest - Started RabbitmqTest in 9.009 seconds (JVM running for 10.531)
+15:22:26.021 [main] INFO  com.mt.demo.rabbitmq.publisher.BasicPublisher - 发送消息：这是一串字符创
+15:22:26.069 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:22:26.085 [main] INFO  com.mt.demo.rabbitmq.publisher.ModelPublisher - 生产者-发送消息：EventInfo(id=1, module=增删查改模块, name=基于fanoutExchage的消息模型, desc=消息模型)
+15:22:26.092 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(null),ack(true),cause(null)
+15:22:26.211 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【开始发送消息】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:22:26.211 [main] INFO  com.mt.demo.utils.RabbitMqUtil - 【消息发送成功】交换机exchange=EX_SYNC_ORDER_TO_OLD_ERP, 路由键routingKey=test_routing_key, 队列queue=null, 来源SourceId=null 消息内容:{"desc":"消息模型","id":1,"module":"增删查改模块","name":"基于fanoutExchage的消息模型"}
+15:22:26.222 [rabbitConnectionFactory1] INFO  com.mt.demo.config.RabbitmqConfig - 发送消息成功：correlationData(CorrelationData [id={"data":"{\"desc\":\"消息模型\",\"id\":1,\"module\":\"增删查改模块\",\"name\":\"基于fanoutExchage的消息模型\"}","tenantId":1,"exchange":"EX_SYNC_ORDER_TO_OLD_ERP","routingKey":"test_routing_key"}]),ack(true),cause(null)
+15:22:26.819 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:22:26.823 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutting down.
+15:22:26.824 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED paused.
+15:22:26.824 [SpringContextShutdownHook] INFO  org.quartz.core.QuartzScheduler - Scheduler quartzScheduler_$_NON_CLUSTERED shutdown complete.
+15:22:26.840 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-3} closed
+15:22:26.841 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-4} closed
+15:22:26.860 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource start closing ....
+15:22:26.863 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-2} closed
+15:22:26.863 [SpringContextShutdownHook] WARN  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource close the datasource named [sharding] failed,
+15:22:26.864 [SpringContextShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed
+15:22:26.864 [SpringContextShutdownHook] INFO  com.baomidou.dynamic.datasource.DynamicRoutingDataSource - dynamic-datasource all closed success,bye
