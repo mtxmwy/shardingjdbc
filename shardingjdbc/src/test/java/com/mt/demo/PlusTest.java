@@ -31,4 +31,10 @@ public class PlusTest {
 
         System.out.println("实际结果"+ counter.getAmount());
     }
+
+    @Test
+    public void testEnum(){
+        System.out.println(Operator.ADD.apply(1, 2));
+    }
+
 }
