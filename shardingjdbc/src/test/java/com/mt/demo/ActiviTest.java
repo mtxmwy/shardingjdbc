@@ -141,8 +141,10 @@ public class ActiviTest {
 
     @Test
     public void completeTask(){
-        taskService.complete("77510");
-        System.out.println("任务完成");
+//        taskService.complete("77510");
+//        System.out.println("任务完成");
+
+        historyService.getHistoricIdentityLinksForTask("25dcb926-d651-11ec-9183-4cedfb4577ec");
 
     }
 

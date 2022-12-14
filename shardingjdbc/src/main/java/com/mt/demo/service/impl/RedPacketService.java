@@ -1,14 +1,17 @@
 package com.mt.demo.service.impl;
 
+import cn.hutool.core.lang.Snowflake;
 import com.mt.demo.model.RedPacketDto;
 import com.mt.demo.service.IRedPacketService;
 import com.mt.demo.service.IRedService;
 import com.mt.demo.utils.RedPacketUtil;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
+import redis.clients.jedis.commands.JedisCommands;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -108,4 +111,9 @@ public class RedPacketService implements IRedPacketService {
         }
         return false;
     }
+
+
+
+
+
 }

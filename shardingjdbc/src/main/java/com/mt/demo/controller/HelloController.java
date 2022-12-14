@@ -2,6 +2,7 @@ package com.mt.demo.controller;
 
 import com.mt.demo.event.updateOrder2H5MallEvent;
 import com.mt.demo.model.ModelVaild;
+import com.mt.demo.model.Student;
 import com.mt.demo.service.Person;
 import com.mt.demo.service.SayService;
 import com.mt.demo.vo.InQueryAllScheduleVo;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @RestController
@@ -122,6 +124,12 @@ public class HelloController {
             log.info("错误："+result.getFieldError().getDefaultMessage());
             return;
         }
+
+    }
+
+    @GetMapping("/address")
+    public void getByAddress(@RequestParam Student student) throws Exception {
+        log.info("/address:{}",student);
 
     }
 
